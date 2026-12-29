@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Blog</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar"><div class="left">
+<button id="menu" aria-label="打开目录"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h13"/></svg></button>
+<a class="brand" aria-label="Blog 首页" href="#year" title="首页"><svg viewBox="0 0 130 60" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 41 Q29 13 46 13 C64 13 43 44 34 44 S62 14 75 16 S65 46 57 44 S89 16 112 22" stroke-width="3"/></svg></a><button id="readback" hidden>返回原处<span></span></button></div>
+<div class="right">
+<button id="openNotes" aria-label="查看解题注释">注释</button><button id="draw33" title="涂鸦" aria-label="涂鸦" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4q1-1 2 0l2 2q1 1 0 2L8 20l-5 1Zm10-10 4 4M13 21h8"/></svg></button><button id="search" aria-label="搜索" aria-keyshortcuts="/ Control+k Meta+k"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.3"/><path d="m15.5 15.5 6 6"/></svg></button>
+<button id="print" aria-label="打印全部笔记" title="打印全部笔记"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h2"/></svg></button>
+</div></div></header>
+<div id="opening" aria-hidden="true" hidden><svg viewBox="0 0 130 60" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><mask id="stroke"><path d="M16 41 Q29 13 46 13 C64 13 43 44 34 44 S62 14 75 16 S65 46 57 44 S89 16 112 22" stroke="white" pathLength="1" data-at="0" data-length="1510" stroke-width="8" stroke-dasharray="1" stroke-dashoffset="1"/></mask><path d="M16 41 Q29 13 46 13 C64 13 43 44 34 44 S62 14 75 16 S65 46 57 44 S89 16 112 22" stroke-width="3" mask="url(#stroke)"/></svg></div>
+<nav id="readerTools" class="phoneOnly" aria-label="阅读工具">
+ <button id="outlineBtn" aria-haspopup="dialog" aria-controls="outline"><small>本页目录</small><span></span></button>
+ <a id="practiceHere">练习</a>
+</nav>
+<dialog id="outline" class="sheet" aria-labelledby="outlineTitle">
+ <div class="sheetHead"><b id="outlineTitle">本页目录</b><button type="button" data-dismiss aria-label="关闭"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+ <nav id="outlineList" aria-label="本页知识点"></nav>
+ <div id="adjacent"></div>
+</dialog>
+<dialog id="termBrief" class="sheet" aria-labelledby="briefTitle">
+ <div class="sheetHead"><span></span><button type="button" data-dismiss aria-label="关闭"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+ <h2 id="briefTitle"></h2><div id="briefCopy"></div>
+ <a id="briefJump">查看完整条目 <span aria-hidden="true">→</span></a>
+</dialog>
+<dialog id="lab" aria-labelledby="labTitle">
+ <div class="labBar"><b id="labTitle">编译练习</b><button id="labClose" autofocus aria-label="关闭"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+ <div id="labQuestion"></div><p id="labHint"></p>
+ <details id="labDriver" hidden><summary>查看完整编译代码</summary><label id="fragmentMode"><input type="checkbox" id="labFragment"> 只提交 TODO 片段</label><pre></pre></details>
+ <div class="labLayout">
+ <div><div class="labTools"><b>main.c</b><button id="labExample">参考代码</button><button id="labReset">重置</button></div>
+ <textarea id="labCode" aria-label="C 源代码" wrap="soft" spellcheck="false" autocapitalize="off" autocorrect="off" maxlength="65536"></textarea></div>
+ <div><div class="labTools"><label for="labInput">标准输入</label><button id="labSample">填入样例</button><select id="casePick" aria-label="选择测试点" hidden></select></div>
+ <textarea id="labInput" rows="3" placeholder="无需输入时留空" spellcheck="false" maxlength="16384"></textarea>
+ <div id="sampleWant" hidden><span>预期输出</span><pre></pre></div>
+ <div class="labTools labActions"><button id="labRun" title="Ctrl + Enter">运行</button><button id="labCheck">全部测试</button></div>
+ <div role="status"><b id="labStatus">运行结果</b><pre id="labOutput"></pre></div>
+ </div></div>
+ <div class="labBar labInfo"><span id="labSave"></span><span>xcc · WebAssembly · 本机运行</span></div>
+</dialog>
+
+<dialog id="directory" aria-label="目录"><div class="top"><span>目录</span><button id="closeShelf" aria-label="关闭"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><button id="pinShelf" hidden>固定在首页</button></div><div id="shelf"><nav id="shelfPath" aria-label="目录层级"><button aria-controls="stageTerm">目录</button><button id="stageTerm" aria-controls="subjectTree" hidden>全部</button></nav><aside id="subjectTree" hidden></aside></div></dialog>
+<div id="gloss" role="tooltip" hidden></div><main><section id="year" aria-label="首页" class="screen">
+  <nav id="homeMenu" aria-label="目录"></nav>
+  <div id="homeMain">
+    <div id="daily"><blockquote id="verse"></blockquote><cite><a id="verseCredit" target="_blank" rel="noopener noreferrer"></a></cite></div>
+    <div id="homeBelow"></div>
+  </div>
+</section></main>
+<dialog id="finder" aria-label="搜索"><div class="find"><input id="query" autocomplete="off" type="text" aria-label="搜索笔记和题目" enterkeyhint="search" spellcheck="false" aria-controls="results" placeholder="搜索概念、公式或题目"><button aria-label="关闭"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="searchKinds" role="group" aria-label="分类"><button>全部</button><button>正文</button><button>速查</button><button>题目</button><span id="matchCount" role="status"></span></div><div id="results"></div></dialog>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="content.js"></script>
+<script src="scripts/opening.js"></script>
+<script src="scripts/render.js"></script>
+<script src="scripts/study.js"></script>
+<script src="scripts/phone.js"></script>
+<script src="scripts/reading.js"></script>
+<script src="scripts/links.js"></script>
+<script src="scripts/home.js"></script>
+<script src="scripts/fold.js"></script>
+<script src="scripts/sides.js"></script>
+<script src="scripts/transition.js"></script>
+<script src="scripts/scroll.js"></script>
+<script src="scripts/turn.js"></script>
+<script src="scripts/glass.js"></script>
+<script src="scripts/press.js"></script>
+<script src="scripts/ink.js"></script>
+<script src="scripts/lab.js"></script>
+<script src="scripts/practice.js"></script>
+<script src="scripts/search.js"></script>
+<script src="scripts/router.js"></script>
+</body></html>

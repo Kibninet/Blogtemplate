@@ -1,0 +1,16 @@
+*
+!/.gitignore
+!/index.html
+!/style.css
+!/content.js
+!/README.md
+!/cc.js
+!/scripts/
+!/scripts/*.js
+!/vendor/
+!/vendor/katex/
+!/vendor/katex/LICENSE
+!/vendor/katex/katex.min.css
+!/vendor/katex/katex.min.js
+!/vendor/katex/fonts/
+!/vendor/katex/fonts/KaTeX_*.woff2
